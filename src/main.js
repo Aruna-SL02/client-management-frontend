@@ -1,9 +1,16 @@
-import { createApp } from 'vue'
-import App from './App.vue'
-import router from './router'
+/**
+ * main.js
+ * Bootstraps Vuetify, Router, FontAwesome, and SCSS styles 
+ */
+import { createApp } from "vue";
+import App from "./App.vue";
+import { registerPlugins } from "@/plugins";
 
-const app = createApp(App)
+import "@/assets/scss/global_styles.scss";
+import "@/assets/scss/clients.scss";
 
-app.use(router)
+const app = createApp(App);
 
-app.mount('#app')
+registerPlugins(app);
+
+app.mount("#app");
