@@ -1,0 +1,137 @@
+/* Client Reports Screen & Print Styles */
+.report-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.selection-info {
+  font-size: 0.9rem;
+}
+
+/* Hide printable template during normal screen browsing */
+.print-only-report {
+  display: none;
+}
+
+/* Custom A4 Landscape Print Styling */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+
+  /* Hide all application chrome, sidebar, header, footer, and screen buttons */
+  .app-header,
+  .app-sidebar,
+  .app-footer,
+  .no-print,
+  .toast-message {
+    display: none !important;
+  }
+
+  /* Reset layout wrappers to crisp white paper */
+  html,
+  body,
+  .v-application,
+  .v-main,
+  .layout-wrapper,
+  .layout-body,
+  .layout-content,
+  .main-content-wrapper {
+    background: #ffffff !important;
+    color: #000000 !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Show only the custom report layout */
+  .print-only-report {
+    display: block !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #111827;
+  }
+
+  .print-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid #1e293b;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+
+    h1 {
+      font-size: 20px;
+      margin: 0 0 4px;
+      color: #0f172a;
+    }
+
+    .print-subtitle {
+      margin: 0;
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .print-meta {
+      text-align: right;
+      font-size: 11px;
+      line-height: 1.6;
+      color: #334155;
+    }
+  }
+
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+
+    th,
+    td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #f1f5f9 !important;
+      font-weight: 700;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .col-index {
+      width: 28px;
+      text-align: center;
+    }
+
+    .text-right {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .totals-row td {
+      background-color: #e2e8f0 !important;
+      border-top: 2px solid #1e293b;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+
+  .print-footer {
+    margin-top: 18px;
+    padding-top: 8px;
+    border-top: 1px solid #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #64748b;
+  }
+}

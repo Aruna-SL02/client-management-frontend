@@ -2,27 +2,36 @@
   <!-- Client Search & Report Table Section -->
   <div class="client-table-section">
     <div class="table-toolbar mb-4">
-      <!-- Search Client by Phone -->
+      <!-- Numeric-Only Search Client by Phone -->
       <div class="search-box">
         <v-text-field
-          v-model="searchPhone"
+          :model-value="searchPhone"
           variant="outlined"
           density="compact"
           bg-color="surface"
           hide-details
-          clearable
-          placeholder="Search client by phone number..."
+          inputmode="numeric"
+          placeholder="Search by phone number (digits only)..."
           prepend-inner-icon="mdi-phone-search"
+          @keydown="allowOnlyNumbers"
+          @update:model-value="sanitizePhoneInput"
           @keyup.enter="triggerSearch"
-          @click:clear="resetSearch"
         />
         <v-btn color="primary" variant="flat" class="ml-2" @click="triggerSearch">
           Search
         </v-btn>
+        <v-btn
+          color="secondary"
+          variant="flat"
+          class="ml-2"
+          @click="resetSearch"
+        >
+          Reset
+        </v-btn>
       </div>
     </div>
 
-    <!-- Vuetify Data Table showing all 9 required Client Report columns -->
+    <!-- Vuetify Data Table -->
     <v-card class="modern-table table-card" elevation="1" rounded="lg">
       <v-data-table :headers="headers" :items="clients" item-value="id">
         <template v-slot:item.project_budget="{ item }">
@@ -101,12 +110,50 @@ export default {
     },
 
     /**
-     * Emits the phone query to the parent component.
+     * Blocks non-numeric keys.
      */
-    triggerSearch() {
-      this.$emit("search", this.searchPhone ? this.searchPhone.trim() : "");
+    allowOnlyNumbers(event) {
+      const allowedKeys = [
+        "Backspace",
+        "Delete",
+        "Tab",
+        "Enter",
+        "ArrowLeft",
+        "ArrowRight",
+        "Home",
+        "End",
+      ];
+
+      if (
+        allowedKeys.includes(event.key) ||
+        event.ctrlKey ||
+        event.metaKey
+      ) {
+        return;
+      }
+
+      if (!/^[0-9]$/.test(event.key)) {
+        event.preventDefault();
+      }
     },
 
+    /**
+     * Strips any non-digit characters.
+     */
+    sanitizePhoneInput(value) {
+      this.searchPhone = String(value || "").replace(/\D/g, "");
+    },
+
+    /**
+     * Emits the numeric phone query to the parent component.
+     */
+    triggerSearch() {
+      this.$emit("search", this.searchPhone.trim());
+    },
+
+    /**
+     * Clears the search input and reloads the full client list.
+     */
     resetSearch() {
       this.searchPhone = "";
       this.$emit("search", "");

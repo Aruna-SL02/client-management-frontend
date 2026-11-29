@@ -1,3 +1,6 @@
+/**
+ * Client Management & Reports Routes
+ */
 export default [
   {
     path: "/",
@@ -11,6 +14,11 @@ export default [
         path: "/clients",
         name: "clients",
         component: () => import("@/views/ClientManagement/index.vue"),
+      },
+      {
+        path: "/client-reports",
+        name: "client-reports",
+        component: () => import("@/views/ClientReports/index.vue"),
       },
     ],
   },
